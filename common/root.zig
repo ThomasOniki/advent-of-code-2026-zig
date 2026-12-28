@@ -16,6 +16,6 @@ pub fn get_part(allocator: std.mem.Allocator, args: std.process.Args) Part {
     if (slice.len == 2 and std.mem.eql(u8, slice[1], "part2")) {
         return .Part2;
     }
-    std.debug.print("Usage: day1 part1|part2", .{});
+    std.log.err("Usage: dayN part1|part2", .{});
     std.process.exit(1);
 }

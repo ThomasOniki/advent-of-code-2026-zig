@@ -63,7 +63,7 @@ pub fn main(init: std.process.Init) !void {
     }
 
     for (top3, 0..) |top, i| {
-        std.debug.print("[{d}] = {d} x {d}\n", .{ i, top.id, top.count });
+        std.log.debug("[{d}] = {d} x {d}\n", .{ i, top.id, top.count });
     }
-    std.debug.print("multiplied IDs: {d}\n", .{top3[0].id * top3[1].id * top3[2].id});
+    std.log.info("multiplied IDs: {d}\n", .{top3[0].id * top3[1].id * top3[2].id});
 }

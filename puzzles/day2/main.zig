@@ -35,7 +35,7 @@ fn part1() void {
         last_waypoint = waypoint;
     }
 
-    std.debug.print("distance: {d}\n", .{distance});
+    std.log.info("distance: {d}\n", .{distance});
 }
 
 fn part2() void {
@@ -56,7 +56,6 @@ fn part2() void {
     const colors = [6]u32{ 0, 5, 4, 3, 2, 1 };
 
     for (colors) |i| {
-        std.debug.print("[{d}] = {d}\n", .{ i, counts[i] });
         if (counts[i] > 0) {
             distance += getDistance(last_waypoint, i);
             last_waypoint = i;
@@ -64,7 +63,7 @@ fn part2() void {
         }
     }
 
-    std.debug.print("distance: {d}\n", .{distance});
+    std.log.info("distance: {d}\n", .{distance});
 }
 
 pub fn main(init: std.process.Init) !void {
