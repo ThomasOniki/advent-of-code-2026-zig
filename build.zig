@@ -12,6 +12,7 @@ pub fn build(b: *std.Build) void {
     const puzzles = [_][]const u8{
         "day1",
         "day2",
+        "day3",
     };
 
     inline for (puzzles) |puzzle| {
