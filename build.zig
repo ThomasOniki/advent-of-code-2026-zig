@@ -9,7 +9,7 @@ pub fn build(b: *std.Build) void {
         .target = target,
     });
 
-    const puzzles = [_][]const u8{"day1-part1"};
+    const puzzles = [_][]const u8{"day1"};
 
     inline for (puzzles) |puzzle| {
         const exe = b.addExecutable(.{
