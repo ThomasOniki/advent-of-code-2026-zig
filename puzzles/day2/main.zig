@@ -14,6 +14,14 @@ fn getWaypoint(chr: u8) u32 {
     };
 }
 
+fn getDistance(a: u32, b: u32) u32 {
+    if (a < b) {
+        return b - a;
+    } else {
+        return 6 + b - a;
+    }
+}
+
 fn part1() void {
     var last_waypoint: u32 = 0;
     var distance: u32 = 0;
@@ -23,11 +31,7 @@ fn part1() void {
             continue;
         }
         const waypoint: u32 = getWaypoint(waypoint_char);
-        if (last_waypoint < waypoint) {
-            distance += waypoint - last_waypoint;
-        } else {
-            distance += 6 + waypoint - last_waypoint;
-        }
+        distance += getDistance(last_waypoint, waypoint);
         last_waypoint = waypoint;
     }
 
@@ -35,7 +39,32 @@ fn part1() void {
 }
 
 fn part2() void {
-    @panic("Part2 isn't implemented!");
+    var counts = [6]u32{ 0, 0, 0, 0, 0, 0 };
+
+    for (input) |waypoint_char| {
+        if (waypoint_char == '\n') {
+            continue;
+        }
+        const waypoint: u32 = getWaypoint(waypoint_char);
+        counts[waypoint] += 1;
+    }
+
+    var distance: u32 = 0;
+
+    var last_waypoint: u32 = 0;
+
+    const colors = [6]u32{ 0, 5, 4, 3, 2, 1 };
+
+    for (colors) |i| {
+        std.debug.print("[{d}] = {d}\n", .{ i, counts[i] });
+        if (counts[i] > 0) {
+            distance += getDistance(last_waypoint, i);
+            last_waypoint = i;
+            distance += (counts[i] - 1) * 6;
+        }
+    }
+
+    std.debug.print("distance: {d}\n", .{distance});
 }
 
 pub fn main(init: std.process.Init) !void {
